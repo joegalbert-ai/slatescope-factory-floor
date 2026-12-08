@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@slatescope Live Factory Floor</title>
+  <style>
+    :root {
+      --bg: #0f1722;
+      --panel: #172334;
+      --card: #1e2e44;
+      --border: #2c415e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.18);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.18);
+      --gold: #fbbf24;
+      --blue: #38bdf8;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #18263a 0%, var(--bg) 65%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      min-height: 100vh;
+      padding: 24px 28px 40px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .pulse {
+      width: 11px; height: 11px; border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 9px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+    h1 { margin: 0; font-size: 24px; letter-spacing: 0.4px; }
+    .sub { color: var(--muted); font-size: 13px; margin-top: 3px; }
+    .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .kpi-pill {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .kpi-pill strong { color: var(--text); }
+    button {
+      background: #243752;
+      color: var(--text);
+      border: 1px solid #39557a;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #2d4566; }
+    .floor {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(230px, 1fr));
+      gap: 16px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .station {
+      background: rgba(23, 35, 52, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      min-height: 470px;
+      position: relative;
+    }
+    .station-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .icon-ring {
+      width: 54px; height: 54px;
+      border-radius: 50%;
+      background: #1f3149;
+      border: 1.5px solid #3c5a82;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 10px;
+      color: var(--blue);
+    }
+    .station-title { font-size: 14px; font-weight: 800; letter-spacing: 0.8px; }
+    .station-owner { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+    .gate-tag {
+      margin-top: 8px;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+    .active-wrap { margin-top: 16px; flex: 1; }
+    .section-label {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .active-card {
+      background: var(--card);
+      border: 1px solid #395377;
+      border-radius: 12px;
+      padding: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+    }
+    .active-card.hit {
+      border-color: var(--gold);
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.18);
+    }
+    .ticket-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+      margin-bottom: 7px;
+    }
+    .ticket-id { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12.5px; font-weight: 700; color: var(--blue); }
+    .builder-tag {
+      font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+    }
+    .builder-tag.rd { background: rgba(192, 132, 252, 0.18); color: #e9d5ff; }
+    .ticket-title { font-size: 15px; font-weight: 700; line-height: 1.32; margin-bottom: 12px; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .time-badge {
+      font-size: 11.5px; font-weight: 700; padding: 4px 9px; border-radius: 7px;
+      background: var(--green-bg); color: #34d399;
+    }
+    .time-badge.warn { background: var(--amber-bg); color: #fbbf24; }
+    .time-badge.alert { background: var(--red-bg); color: #f87171; }
+    .time-badge.gold { background: var(--gold); color: #111827; }
+    .eval-mini {
+      font-size: 11px; padding: 4px 8px; border-radius: 7px;
+      background: rgba(255,255,255,0.06); color: #cbd5e1;
+    }
+    .queue-box {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(255,255,255,0.1);
+    }
+    .queue-pill {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #121c2b;
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .queue-list { display: flex; flex-direction: column; gap: 6px; max-height: 125px; overflow-y: auto; }
+    .queue-item {
+      font-size: 12px; color: #cbd5e1;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px;
+      padding: 6px 9px;
+      display: flex; justify-content: space-between; gap: 8px;
+    }
+    .queue-item span:first-child { color: var(--muted); font-family: monospace; font-weight: 700; }
+    dialog {
+      background: var(--panel); color: var(--text);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; max-width: 440px; width: 92%;
+    }
+    dialog::backdrop { background: rgba(0,0,0,0.65); }
+    input {
+      width: 100%; padding: 9px 11px; margin: 6px 0 14px;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: #0f1722; color: var(--text);
+    }
+    @media (max-width: 1200px) {
+      .floor { grid-template-columns: repeat(2, minmax(260px, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .floor { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="pulse"></div>
+      <div>
+        <h1>@SLATESCOPE LIVE FACTORY FLOOR</h1>
+        <div class="sub" id="sync-status">Synced from state.json • Auto-refreshes every 30s</div>
+      </div>
+    </div>
+    <div class="controls">
+      <button onclick="document.getElementById('gh-modal').showModal()">Connect Live GitHub</button>
+      <button onclick="loadState()">Refresh Now</button>
+    </div>
+  </header>
+
+  <main class="floor" id="floor"></main>
+
+  <dialog id="gh-modal">
+    <h3 style="margin-top:0">Connect Private GitHub Repo</h3>
+    <p style="font-size:13px;color:#94a3b8">Optional: read live <code>dashboard/state.json</code> directly from your private GitHub repo every 30 seconds.</p>
+    <label style="font-size:12px">Owner / Repo</label>
+    <input id="gh-repo" placeholder="owner/repo" />
+    <label style="font-size:12px">Fine-Grained Read-Only Token (stored only in your browser)</label>
+    <input id="gh-token" type="password" placeholder="github_pat_..." />
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button onclick="document.getElementById('gh-modal').close()">Cancel</button>
+      <button onclick="saveGhConfig()">Save & Sync</button>
+    </div>
+  </dialog>
+
+  <script>
+    const FALLBACK_STATE = {"generated_at": "2026-12-08T03:30:13.188412+00:00", "stations": [{"id": "1-idea-scout", "step": 1, "name": "IDEA SCOUT", "icon": "lightbulb", "active": {"id": "SS-080", "title": "Why Floodwater Doesn't Tear Hoover Dam Apart (50-Foot Bypass Tunnels)", "builder": "corey-5090", "stage_entered_at": "2026-12-08T02:45:00Z"}, "queue": []}, {"id": "2-brief-and-eval", "step": 2, "name": "BRIEF & EVAL 2", "icon": "blueprint", "active": {"id": "SS-079", "title": "How a 730-Ton Golden Sphere Stops Taipei 101 From Whipping in Typhoons", "builder": "you-rd", "stage_entered_at": "2026-12-08T02:20:00Z"}, "queue": []}, {"id": "3-production", "step": 3, "name": "5090 & R&D BUILD", "icon": "gpu", "active": {"id": "SS-078", "title": "How Gustave Eiffel Built a Flexible Skeleton Inside the Statue of Liberty", "builder": "corey-5090", "stage_entered_at": "2026-12-08T01:15:00Z"}, "queue": []}, {"id": "4-ready-to-post", "step": 4, "name": "5-APP POSTING", "icon": "rocket", "active": {"id": "SS-005", "title": "Why Skyscrapers Have Revolving Doors (The Stack Effect)", "builder": "corey-5090", "stage_entered_at": "2026-12-08T02:35:00Z"}, "queue": []}, {"id": "5-48hr-score", "step": 5, "name": "48-HR SCORE & LOOP", "icon": "trophy", "active": {"id": "SS-077", "title": "How Rockefeller Center Holds Up Its Christmas Tree", "builder": "corey-5090", "stage_entered_at": "2026-12-06T14:00:00Z"}, "queue": []}]};
+
+    const ICONS = {
+      lightbulb: '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>',
+      blueprint: '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>',
+      gpu: '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg>',
+      rocket: '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>',
+      trophy: '<svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>'
+    };
+
+    function formatDuration(iso) {
+      if (!iso) return { label: "Just entered", cls: "" };
+      const mins = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+      if (mins < 60) return { label: mins + "m in stage", cls: "" };
+      const hrs = Math.floor(mins / 60), rem = mins % 60;
+      if (hrs < 3) return { label: hrs + "h " + rem + "m in stage", cls: "warn" };
+      if (hrs < 24) return { label: hrs + "h " + rem + "m in stage", cls: "alert" };
+      return { label: Math.floor(hrs / 24) + "d " + (hrs % 24) + "h tracking", cls: "" };
+    }
+
+    function renderFloor(state) {
+      const floor = document.getElementById("floor");
+      floor.innerHTML = state.stations.map(st => {
+        const a = st.active;
+        const dur = a ? formatDuration(a.stage_entered_at) : null;
+        const isRd = a && a.builder && a.builder.includes("rd");
+        const activeHtml = a ? `
+          <div class="active-card ${a.is_hit ? 'hit' : ''}">
+            <div class="ticket-row">
+              <span class="ticket-id">${a.id}</span>
+              <span class="builder-tag ${isRd ? 'rd' : ''}">${isRd ? 'Your R&D Lab' : (a.builder === 'longform-bot' ? '16:9 Long-Form' : 'Corey 5090')}</span>
+            </div>
+            <div class="ticket-title">${a.title}</div>
+            <div class="badge-row">
+              <span class="time-badge ${a.is_hit ? 'gold' : dur.cls}">${dur.label}</span>
+              
+            </div>
+          </div>
+        ` : `<div class="active-card" style="opacity:0.6"><div class="ticket-title">Station Idle — Ready for Next Ping</div></div>`;
+
+        const qItems = (st.queue || []).map(q => `
+          <div class="queue-item">
+            <span>${q.id}</span>
+            <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${q.title}</span>
+          </div>
+        `).join("");
+
+        return `
+          <section class="station">
+            <div class="station-top">
+              <div class="icon-ring">${ICONS[st.icon] || ICONS.lightbulb}</div>
+              <div class="station-title">${st.step}. ${st.name}</div>
+              <div class="station-owner">${st.owner || ''}</div>
+              <div class="gate-tag">${st.eval_gate || ''}</div>
+            </div>
+            <div class="active-wrap">
+              <div class="section-label">Active in Station</div>
+              ${activeHtml}
+            </div>
+            <div class="queue-box">
+              <div class="queue-pill">
+                <span>${st.step === 5 ? 'Live Tracking' : 'Queue Behind It'}</span>
+                <strong>${(st.queue || []).length} ${st.step === 5 ? 'videos' : 'waiting'}</strong>
+              </div>
+              <div class="queue-list">${qItems}</div>
+            </div>
+          </section>
+        `;
+      }).join("");
+    }
+
+    async function loadState() {
+      const repo = localStorage.getItem("ss_gh_repo");
+      const token = localStorage.getItem("ss_gh_token");
+      try {
+        if (repo && token) {
+          const res = await fetch(`https://api.github.com/repos/${repo}/contents/dashboard/state.json`, {
+            headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github.raw+json" }
+          });
+          if (!res.ok) throw new Error("GitHub API " + res.status);
+          const data = await res.json();
+          renderFloor(data);
+          document.getElementById("sync-status").textContent = `Live from GitHub (${repo}) • Updated ${new Date().toLocaleTimeString()}`;
+          return;
+        }
+        const res = await fetch("./state.json?t=" + Date.now());
+        if (!res.ok) throw new Error("Local file preview");
+        const data = await res.json();
+        renderFloor(data);
+        document.getElementById("sync-status").textContent = `Live from state.json • Updated ${new Date().toLocaleTimeString()}`;
+      } catch (_) {
+        renderFloor(FALLBACK_STATE);
+        document.getElementById("sync-status").textContent = `Preview Mode Ready • Double-click works offline; push to GitHub Pages for live sync`;
+      }
+    }
+
+    function saveGhConfig() {
+      localStorage.setItem("ss_gh_repo", document.getElementById("gh-repo").value.trim());
+      localStorage.setItem("ss_gh_token", document.getElementById("gh-token").value.trim());
+      document.getElementById("gh-modal").close();
+      loadState();
+    }
+
+    document.getElementById("gh-repo").value = localStorage.getItem("ss_gh_repo") || "";
+    loadState();
+    setInterval(loadState, 30000);
+  </script>
+</body>
+</html>
