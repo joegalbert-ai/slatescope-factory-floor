@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T03:31:51.795258+00:00",
+  "generated_at": "2026-12-09T02:35:59.522729+00:00",
   "stations": [
     {
       "id": "1-idea-scout",
@@ -7,12 +7,58 @@
       "name": "IDEA SCOUT",
       "icon": "lightbulb",
       "active": {
-        "id": "SS-080",
-        "title": "Why Floodwater Doesn't Tear Hoover Dam Apart (50-Foot Bypass Tunnels)",
+        "id": "SS-082",
+        "title": "The Bellagio Fountains' Biggest Jets Are Underwater Air Cannons",
         "builder": "corey-5090",
-        "stage_entered_at": "2026-12-08T02:45:00Z"
+        "stage_entered_at": "2026-12-08T06:00:00Z"
       },
-      "queue": []
+      "queue": [
+        {
+          "id": "SS-085",
+          "title": "They Rolled the Cape Hatteras Lighthouse 2,900 Feet Inland in One Piece",
+          "builder": "corey-5090"
+        },
+        {
+          "id": "SS-087",
+          "title": "Space Shuttle Endeavour Now Stands Upright in LA, on an Earthquake-Proof Base",
+          "builder": "corey-5090"
+        },
+        {
+          "id": "SS-088",
+          "title": "Georgia Aquarium's Whale Shark Window Isn't Glass",
+          "builder": "corey-5090"
+        },
+        {
+          "id": "SS-091",
+          "title": "What's Inside Chicago's Bean: A Steel Skeleton That Lets It Move",
+          "builder": "you-rd"
+        },
+        {
+          "id": "SS-092",
+          "title": "San Francisco's Cable Cars Have No Engine",
+          "builder": "you-rd"
+        },
+        {
+          "id": "SS-093",
+          "title": "The Bills' New Stadium Has a Canopy That Melts Its Own Snow",
+          "builder": "corey-5090"
+        },
+        {
+          "id": "SS-094",
+          "title": "NASA's Rocket Hangar Has Doors Taller Than the Statue of Liberty",
+          "builder": "corey-5090"
+        },
+        {
+          "id": "SS-095",
+          "title": "Utah's Copper Mine Is a Hole You Can See From Space",
+          "builder": "corey-5090"
+        },
+        {
+          "id": "SS-096",
+          "title": "NASA's Apollo Launch Pad Now Has a Starship Tower on It",
+          "builder": "corey-5090"
+        }
+      ]
     },
     {
       "id": "2-brief-and-eval",
@@ -20,12 +66,23 @@
       "name": "BRIEF & EVAL 2",
       "icon": "blueprint",
       "active": {
-        "id": "SS-079",
-        "title": "How a 730-Ton Golden Sphere Stops Taipei 101 From Whipping in Typhoons",
-        "builder": "you-rd",
-        "stage_entered_at": "2026-12-08T02:20:00Z"
+        "id": "LF-001",
+        "title": "How Rockefeller Center Holds Up an 11-Ton Christmas Tree (Full Build)",
+        "builder": "corey-5090",
+        "stage_entered_at": "2026-12-08T05:30:00Z"
       },
-      "queue": []
+      "queue": [
+        {
+          "id": "SS-081",
+          "title": "Why the Space Needle Doesn't Tip Over",
+          "builder": "corey-5090"
+        },
+        {
+          "id": "SS-083",
+          "title": "Why Epcot's Giant Ball Isn't Supposed to Rain on You",
+          "builder": "corey-5090"
+        }
+      ]
     },
     {
       "id": "3-production",
@@ -38,19 +95,20 @@
         "builder": "corey-5090",
         "stage_entered_at": "2026-12-08T01:15:00Z"
       },
-      "queue": []
+      "queue": [
+        {
+          "id": "SS-080",
+          "title": "How Hoover Dam Sends Floodwater Around, Not Over (50-Foot Hidden Tunnels)",
+          "builder": "corey-5090"
+        }
+      ]
     },
     {
       "id": "4-ready-to-post",
       "step": 4,
       "name": "5-APP POSTING",
       "icon": "rocket",
-      "active": {
-        "id": "SS-005",
-        "title": "Why Skyscrapers Have Revolving Doors (The Stack Effect)",
-        "builder": "corey-5090",
-        "stage_entered_at": "2026-12-08T02:35:00Z"
-      },
+      "active": null,
       "queue": []
     },
     {
