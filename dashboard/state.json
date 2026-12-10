@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:32:54.310946+00:00",
+  "generated_at": "2026-12-10T23:53:21.773037+00:00",
   "stations": [
     {
       "id": "1-idea-scout",
@@ -31,6 +31,11 @@
         {
           "id": "SS-095",
           "title": "Utah's Copper Mine Is a Hole You Can See From Space",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-097",
+          "title": "How Disneyland's Haunted Mansion Makes Ghosts Float Without Projectors",
           "builder": "gemini-mac"
         }
       ]
