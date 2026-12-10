@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T18:37:56.109683+00:00",
+  "generated_at": "2026-12-10T18:51:55.836035+00:00",
   "stations": [
     {
       "id": "1-idea-scout",
@@ -72,6 +72,11 @@
         "stage_entered_at": "2026-12-08T07:00:00Z"
       },
       "queue": [
+        {
+          "id": "SS-083",
+          "title": "Why Epcot's Giant Ball Isn't Supposed to Rain on You (recut v2: 61.5-75 s window, Ming VO-first)",
+          "builder": "gemini-mac"
+        },
         {
           "id": "SS-083",
           "title": "Why Epcot's Giant Ball Isn't Supposed to Rain on You",
