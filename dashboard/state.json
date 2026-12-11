@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10T23:56:45.849502+00:00",
+  "generated_at": "2026-12-11T00:40:12.786197+00:00",
   "stations": [
     {
       "id": "1-idea-scout",
@@ -78,11 +78,6 @@
           "builder": "gemini-mac"
         },
         {
-          "id": "SS-093",
-          "title": "The Bills' New Stadium Has a Canopy That Melts Its Own Snow",
-          "builder": "gemini-mac"
-        },
-        {
           "id": "SS-096",
           "title": "NASA's Apollo Launch Pad Now Has a Starship Tower on It",
           "builder": "gemini-mac"
@@ -104,6 +99,11 @@
         {
           "id": "SS-080",
           "title": "How Hoover Dam Sends Floodwater Around, Not Over (50-Foot Hidden Tunnels)",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-093",
+          "title": "The Bills' New Stadium Has a Canopy That Melts Its Own Snow",
           "builder": "gemini-mac"
         }
       ]
