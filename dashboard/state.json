@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T11:36:07.474166+00:00",
+  "generated_at": "2026-12-11T13:15:25.143966+00:00",
   "stations": [
     {
       "id": "1-idea-scout",
@@ -36,6 +36,31 @@
         {
           "id": "SS-097",
           "title": "How Disneyland's Haunted Mansion Makes Ghosts Float Without Projectors",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-100",
+          "title": "Why Las Vegas Built Tiny Car Tunnels Instead of a Subway",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-101",
+          "title": "Why a Giant Seawall Can't Stop Ocean Water Under Miami",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-102",
+          "title": "Why Top Thrill 2 Needs Three Launches Where One Used to Work",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-103",
+          "title": "Disney's Tower of Terror Doesn't Drop You \\u2014 Motors Pull You Down",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-104",
+          "title": "Why This Indoor NFL Stadium Drives Its Entire Field Outside",
           "builder": "gemini-mac"
         }
       ]
