@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T00:40:25.811093+00:00",
+  "generated_at": "2026-12-11T00:55:44.275063+00:00",
   "stations": [
     {
       "id": "1-idea-scout",
@@ -53,11 +53,6 @@
       },
       "queue": [
         {
-          "id": "SS-082",
-          "title": "The Bellagio Fountains' Biggest Jets Are Underwater Air Cannons",
-          "builder": "gemini-mac"
-        },
-        {
           "id": "SS-083",
           "title": "Why Epcot's Giant Ball Isn't Supposed to Rain on You (recut v2: 61.5-75 s window, Ming VO-first)",
           "builder": "gemini-mac"
@@ -94,6 +89,11 @@
         {
           "id": "SS-080",
           "title": "How Hoover Dam Sends Floodwater Around, Not Over (50-Foot Hidden Tunnels)",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-082",
+          "title": "The Bellagio Fountains' Biggest Jets Are Underwater Air Cannons",
           "builder": "gemini-mac"
         },
         {
