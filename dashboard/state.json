@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T00:40:12.786197+00:00",
+  "generated_at": "2026-12-11T00:40:25.811093+00:00",
   "stations": [
     {
       "id": "1-idea-scout",
@@ -68,11 +68,6 @@
           "builder": "gemini-mac"
         },
         {
-          "id": "SS-085",
-          "title": "They Rolled the Cape Hatteras Lighthouse 2,900 Feet Inland in One Piece",
-          "builder": "gemini-mac"
-        },
-        {
           "id": "SS-088",
           "title": "Georgia Aquarium's Whale Shark Window Isn't Glass",
           "builder": "gemini-mac"
@@ -99,6 +94,11 @@
         {
           "id": "SS-080",
           "title": "How Hoover Dam Sends Floodwater Around, Not Over (50-Foot Hidden Tunnels)",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-085",
+          "title": "They Rolled the Cape Hatteras Lighthouse 2,900 Feet Inland in One Piece",
           "builder": "gemini-mac"
         },
         {
