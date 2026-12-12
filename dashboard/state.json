@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T11:33:47.458189+00:00",
+  "generated_at": "2026-12-12T14:59:52.488281+00:00",
   "stations": [
     {
       "id": "1-idea-scout",
@@ -61,6 +61,31 @@
         {
           "id": "SS-104",
           "title": "Why This Indoor NFL Stadium Drives Its Entire Field Outside",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-112",
+          "title": "Automatic Car Washes Spray Recycled Dirty Water From Underground",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-113",
+          "title": "Why American Highways Crumble Every Winter From the Bottom Up",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-114",
+          "title": "Why Flushable Wipes Strangle the Hidden Pumps Under Your Street",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-115",
+          "title": "Why Aging Parking Garages Struggle With Heavy Trucks and EVs",
+          "builder": "gemini-mac"
+        },
+        {
+          "id": "SS-116",
+          "title": "Why Half of America's Pro Stadiums Still Play on Plastic Grass",
           "builder": "gemini-mac"
         }
       ]
